@@ -1,0 +1,345 @@
+﻿Chapter 35
+
+QVM World Map
+A Field Map of Roles, Flows, and Failure Isolation
+
+Karel Cápek
+
+Abstract
+This chapter provides a compact world map of the Quantum Virtual
+Machine within the Quansistor Field Computing stack: an architectural
+view of how multiple substrate systems may form a multichain execution
+field without collapsing into a brittle, interdependent glued stack. The
+map emphasizes roles, permitted flows, and failure isolation across a
+prototype substrate set spanning ICP, NEAR, Kaspa, Celestia, Aleph
+Zero, and Juno.
+The model enforces the QFC constraint that correctness is not derived
+from any chain. QVM validity is defined by operator semantics and
+established through deterministic replay and independent verification per-
+formed by SMRK Probes and Verifiers under policy-defined quorum rules.
+Substrates contribute only bounded functions within the field: execution
+venues, coordination planes, temporal anchoring evidence, availability
+memory for replay artifacts, privacy-oriented auxiliary publication, and
+governance signals for non-semantic policy activation.
+The chapter specifies a role-layer decomposition of the QVM field and
+a set of canonical artifact flows connecting execution claims, replay
+traces, fingerprints, and acceptance commitments. It defines degraded-
+mode behavior under venue churn, congestion, censorship, or governance
+change, and formalizes hard non-dependencies that prevent semantic
+coupling between substrate narratives and computational truth.
+
+By consolidating these constraints into a single field map, the chapter provides a prototype
+blueprint for N1.x deployments and a reference model for extending the QVM substrate set while
+preserving auditability, replayability, failure isolation, and verification-based acceptance across
+the QFC execution stack.
+
+1 One Sentence Definition
+QVM is a multichain execution field in which execution produces claims, SMRK replay
+produces truth, and chains provide optional planes for coordination, time evidence,
+availability, privacy, and governance—without any plane becoming a semantic authority.
+
+Truth Boundary: SMRK Probe & Verifier (deterministic replay + quorum).
+
+2 The Map Legend: Planes and Their Mandates
+Prototype N1.x assigns narrow mandates:
+
+
+
+• Control Plane (ICP): registries, quorum evaluation, acceptance recording, audit indexing,
+coordination gateways.
+
+• Execution Plane (NEAR): WASM execution for Probe runs and claim production.
+• Temporal Plane (Kaspa): existence-in-time anchoring using a DAG substrate (temporal
+
+evidence only).
+• Availability Plane (Celestia): scalable, verifiable publication of traces and audit bundles
+
+(memory only).
+• Privacy & Auxiliary Execution Plane (Aleph Zero): selective disclosure, verifier
+
+isolation patterns, optional execution (policy-gated).
+• Governance / DAO Plane (Juno): policy activation signaling, grants, incentives,
+
+operational steering (non-semantic).
+
+2.1 The Non-Overlap Principle
+Each plane must remain:
+
+• replaceable (no monopoly),
+• non-authoritative (no truth oracle),
+• non-blocking (no global halt).
+
+3 Hard Rules (The Laws of the Map)
+These rules are absolute for N1.x:
+
+1. No chain defines correctness. Acceptance is produced only by replay and verifier
+quorum.
+
+2. No ordering artifact defines semantics. Not block order, not timestamps, not receipts.
+3. All dependencies are commitment-mediated. If it is not in the trace as a commitment
+
+edge, it is not a dependency.
+4. Publication is optional. Failure to publish (anywhere) may reduce evidence, not truth.
+5. Every plane may fail. Failure yields degraded mode, never semantic ambiguity.
+6. Governance cannot rewrite history. It may steer future policy activation only.
+
+4 Canonical Artifact Objects (What Flows Through the World)
+QVM moves compact, verifiable objects:
+
+• OperatorID: operator program identity and version.
+• PolicyID: policy body identity and version.
+• StepID: commitment to (OperatorID, PolicyID, input commitment, nonce).
+• ClaimID: claim package identity.
+• TraceID: canonical trace commitment.
+
+702
+
+
+
+• FingerprintID: invariant fingerprint commitment (policy-gated).
+• DecisionID: quorum decision commitment.
+• ActivationID: governance activation commitment (Juno-driven, ICP-recorded).
+
+4.1 The QVM Minimal Commitment Surface
+A compact cross-plane binding payload:
+
+C := H(DecisionID ∥ ClaimID ∥ StepID ∥ PolicyID ∥ TraceID ∥ FingerprintID)
+
+This commitment can be recorded/anchored/published without semantic coupling.
+
+5 The Main Loop (How the World Actually Runs)
+
+5.1 Loop L1: Execute → Claim
+1. An operator step executes on NEAR (or optionally Aleph Zero) under SMRK Probe
+
+instrumentation.
+2. Output: claim package with TraceID, FingerprintID, and state commitments.
+
+5.2 Loop L2: Verify → Quorum
+1. Verifiers retrieve traces from Celestia (or mirrors).
+2. Verifiers replay deterministically and submit results.
+3. ICP aggregates results and computes DecisionID under PolicyID quorum rules.
+
+5.3 Loop L3: Record → Publish (Optional)
+1. ICP records acceptance and audit indices (canonical control record).
+2. Kaspa anchors compact commitments as temporal evidence (optional).
+3. Celestia stores traces/bundles as availability memory (recommended).
+4. Aleph Zero may provide selective disclosure channels (policy-gated).
+
+5.4 Loop L4: Govern → Activate (Non-Semantic)
+1. Juno emits ActivationID for PolicyID via DAO processes.
+2. ICP records the activation (safety-checked sync).
+3. Future acceptances reference active PolicyID boundaries.
+
+6 Topology (Map View): Planes as a Directed Evidence Graph
+A useful mental model is a directed evidence graph:
+
+703
+
+
+
+• Execution edges (NEAR): produce TraceID/FingerprintID.
+• Availability edges (Celestia): preserve trace retrievability.
+• Verification edges (SMRK): replay and quorum agreement.
+• Control edges (ICP): record decisions and indices.
+• Temporal edges (Kaspa): anchor commitments into a DAG region.
+• Governance edges (Juno): activate future PolicyID boundaries.
+
+6.1 Three Forbidden Shortcuts
+
+1. Execution → Acceptance (forbidden shortcut).
+2. Governance → Correctness (forbidden shortcut).
+3. Time → Semantics (forbidden shortcut).
+
+7 Degraded Modes (Failure Does Not Collapse the World)
+
+7.1 ICP Down
+
+• Verification continues; results are buffered.
+• Acceptance recording is delayed; truth is not rewritten.
+
+7.2 NEAR Down
+
+• New execution throughput drops; routing may shift to auxiliary venues.
+• Previously produced traces remain verifiable and auditable.
+
+7.3 Kaspa Down
+
+• Temporal anchoring is deferred.
+• Replay truth remains unchanged; only temporal evidence strength decreases.
+
+7.4 Celestia Down
+
+• Trace retrievability relies on mirrors temporarily.
+• Policy may defer acceptance if required artifacts cannot be retrieved (policy choice).
+
+7.5 Aleph Zero Down
+
+• Privacy modes are disabled; system reverts to public disclosure paths.
+• Correctness remains unchanged.
+
+704
+
+
+
+7.6 Juno Down
+• Governance and grants pause.
+• Last active policy remains valid; correctness remains unchanged.
+
+8 Why This Is Not a “Slepenec”
+The system is not a glued stack because:
+
+• no plane is required for correctness,
+• planes communicate only by commitments and pointers,
+• acceptance is computed outside venue narratives,
+• each plane has an explicit degraded mode.
+
+In other words: QVM is parallel, not serial.
+
+9 Prototype N1.x Blueprint (Minimum Deployable World Map)
+A minimal N1.x deployment includes:
+
+• ICP: ORC/PRC/VRC/CIC/QDC/ATC canisters (roles may be co-located in prototype).
+• NEAR: one execution contract family for Probe runs with canonical trace output.
+• Celestia: trace publishing pipeline (single-blob + chunked manifests).
+• Kaspa: optional anchoring pipeline for compact commitments.
+• Aleph Zero: optional privacy relay (encrypted references) and/or auxiliary verifier hosting.
+• Juno: policy activation DAO + grants program (non-semantic).
+
+9.1 Minimum Success Criterion
+The world map is “alive” when:
+
+1. a step executes and emits TraceID,
+2. independent verifiers replay and agree,
+3. ICP records DecisionID,
+4. the trace remains retrievable (Celestia or mirror),
+5. optional: anchors and governance signals attach without affecting acceptance.
+
+10 Closing Note
+This world map is not a final architecture; it is a safety frame. Its purpose is to prevent semantic
+coupling, ensure survivability, and keep QVM truth anchored in replay—not in chain narratives.
+
+705
+
+
+
+Appendix A
+
+QVM Core Matrix v2 (ICP, NEAR, Kaspa, Celestia, Aleph Zero,
+Juno)
+
+This appendix presents the QVM Core Matrix v2, defining the role separation, allowed
+responsibilities, and failure isolation properties of the six selected substrates for Prototype N1.x.
+The purpose of the matrix is to ensure that:
+
+• no single chain becomes a semantic or liveness authority,
+
+• each substrate has a narrow, explicit mandate,
+
+• failures degrade capacity or visibility, never truth.
+
+A.1 Core Design Principle
+
+Truth is produced by SMRK replay. Execution produces claims. Coordination records
+decisions. Time anchors existence. Availability preserves memory. Governance steers
+policy, not correctness.
+
+A.2 Role Summary
+
+• ICP: Control Plane (coordination, registries, quorum, audit index)
+
+• NEAR: Execution Plane (WASM execution, Probe runs)
+
+• Kaspa: Temporal Plane (existence-in-time anchoring via DAG)
+
+• Celestia: Availability Plane (trace and audit artifact persistence)
+
+• Aleph Zero: Privacy & Auxiliary Execution Plane
+
+• Juno: Governance / DAO Plane (policy activation, funding, signaling)
+
+A.3 QVM Core Matrix
+
+706
+
+
+
+QVM Func- ICP NEAR Kaspa Celestia Aleph Juno
+tion Zero
+Operator Reg- Primary Read-only Not used Optional Optional Not used
+istry host mirror mirror
+Policy Registry Primary Read-only Anchor only Optional Optional Governance
+
+host storage mirror signal
+Policy Activa- Recorded Consumes Temporal Policy body Optional Primary
+tion authority anchor availability privacy DAO signal
+
+mirror
+Verifier Reg- Primary Not used Not used Optional Optional Funding ref-
+istry host mirror mirror erence
+Execution Forbidden Primary Forbidden Forbidden Optional Forbidden
+(Probe Runs)
+Claim Produc- Coordination Primary Forbidden Forbidden Optional Forbidden
+tion only
+Trace Availabil- Pointers Produces Not used Primary Optional en- Not used
+ity only traces host crypted mir-
+
+ror
+Verification Aggregation Optional Not used Not used Optional Not used
+(Replay) / quorum host verifier host
+Quorum Deci- Primary au- Not used Not used Not used Not used Not used
+sion thority
+Acceptance Primary Optional Optional an- Optional Optional Optional no-
+Recording record publish chor publish mirror tice
+Temporal Evi- Forbidden Forbidden Primary Forbidden Forbidden Forbidden
+dence
+Privacy / Con- Forbidden Limited Forbidden Limited Primary fea- Governance
+fidentiality ture only
+Governance / Forbidden Forbidden Forbidden Forbidden Forbidden Primary
+DAO
+Funding / Forbidden Forbidden Forbidden Forbidden Forbidden Primary
+Grants
+Failure Impact Coordination Throughput Time ev- Audit mem- Privacy re- Governance
+
+degraded reduced idence ory reduced duced delayed
+reduced
+
+Semantic Au- No No No No No No
+thority
+Replaceability Medium- High High High High High
+
+term
+
+A.4 Hard Non-Overlap Rules
+The following constraints are absolute:
+
+1. No execution venue may define acceptance.
+2. No governance venue may define correctness.
+
+707
+
+
+
+3. No temporal or availability substrate may define semantics.
+4. No chain failure may rewrite accepted history.
+5. All cross-venue dependencies must be commitment-mediated.
+
+A.5 Degraded Mode Overview
+• ICP down: verification continues; acceptance buffered.
+• NEAR down: execution pauses or reroutes; verification unaffected.
+• Kaspa down: anchoring delayed; truth unchanged.
+• Celestia down: availability reduced; alternate mirrors used.
+• Aleph Zero down: privacy modes disabled; public mode resumes.
+• Juno down: governance pauses; last active policy remains valid.
+
+A.6 Interpretation
+QVM Core Matrix v2 establishes a system where:
+
+• correctness is mathematically and procedurally defined,
+• infrastructure is pluralistic and replaceable,
+• political, economic, or technical failure of any one chain is survivable.
+
+This matrix is normative for Prototype N1.x and may be extended, but not weakened, in future
+revisions.
+
+708
